@@ -8,8 +8,8 @@ from flask import Flask, request, jsonify, send_from_directory, send_file
 
 app = Flask(__name__, static_folder='../public', static_url_path='')
 
-VERSION = "2.6"
-MAX_COUNT = 15000
+VERSION = "2.6.1"
+MAX_COUNT = 100000
 MIN_BASE_LEN = 5      # base minimal; output min 6 (padding kalau perlu)
 MAX_BASE_LEN = 15
 
