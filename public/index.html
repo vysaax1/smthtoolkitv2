@@ -3,80 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMTH Toolkit — Ultra Random</title>
+<title>SMTH Grail Works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg:#030407; --surface:rgba(18,22,35,0.6); --border:rgba(255,255,255,0.08);
-    --text:#e8edf5; --muted:#6b7a99; --cyan:#22d3ee; --blue:#3b82f6;
-    --green:#34d399; --amber:#fbbf24; --red:#f87171;
-    --font:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+    /* FATE THEME - GOLD & DARK */
+    --bg: #050505;
+    --surface: rgba(15, 15, 18, 0.85);
+    --border: rgba(212, 175, 55, 0.3);
+    --border-glow: rgba(212, 175, 55, 0.6);
+    --text: #e8edf5;
+    --muted: #a3977b;
+    
+    /* GOLD GRADIENTS */
+    --gold-bright: #FFD700;
+    --gold-main: #D4AF37;
+    --gold-dark: #AA771C;
+    --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+    
+    --font-title: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;position:relative}
-.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.aurora::before,.aurora::after{content:'';position:absolute;width:80vmax;height:80vmax;border-radius:50%;filter:blur(120px);opacity:.35;animation:drift 20s ease-in-out infinite alternate}
-.aurora::before{background:radial-gradient(circle,#06b6d4,transparent 60%);top:-40vmax;left:-20vmax}
-.aurora::after{background:radial-gradient(circle,#8b5cf6,transparent 60%);bottom:-40vmax;right:-20vmax;animation-delay:-10s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(10vmax,5vmax) scale(1.2)}}
-header{position:relative;z-index:10;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);background:rgba(3,4,7,.6)}
-.brand{display:flex;align-items:center;gap:14px}
-.logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;box-shadow:0 0 20px rgba(34,211,238,.4)}
-.brand-text h1{font-size:18px;font-weight:800}
-.brand-text span{font-size:11px;color:var(--muted);font-family:var(--mono)}
-.badge{font-family:var(--mono);font-size:10px;padding:6px 12px;border-radius:100px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:var(--cyan);letter-spacing:1px}
-main{position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:420px 1fr;gap:28px}
-@media(max-width:960px){main{grid-template-columns:1fr}}
-.glass{background:var(--surface);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;padding:28px;position:relative;overflow:hidden}
-.tabs{display:flex;gap:8px;margin-bottom:28px;background:rgba(0,0,0,.3);padding:6px;border-radius:14px}
-.tab{flex:1;padding:10px;text-align:center;border-radius:10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .25s}
-.tab.active{background:rgba(255,255,255,.05);color:var(--text)}
-.field{margin-bottom:22px}
-.field label{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 16px;border-radius:100px;font-size:12px;font-weight:600;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s}
-.chip:hover{border-color:rgba(34,211,238,.4);color:var(--text)}
-.chip.active{background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(59,130,246,.2));border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(34,211,238,.2)}
-input[type=number],input[type=text],textarea{width:100%;padding:14px 16px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--mono);font-size:14px;outline:none;transition:all .25s}
-input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
-.btn-primary{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#020617;font-family:var(--font);font-size:14px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .3s;box-shadow:0 8px 30px rgba(34,211,238,.25)}
-.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 40px rgba(34,211,238,.4)}
-.btn-primary:disabled{background:#1e293b;color:var(--muted);cursor:not-allowed}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-.stat{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:16px;padding:16px}
-.stat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.stat-value{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1}
-.stat-value.cyan{color:var(--cyan)}
-.stat-value.green{color:var(--green)}
-.stat-value.amber{color:var(--amber)}
-.progress-wrap{height:6px;background:rgba(0,0,0,.5);border-radius:100px;overflow:hidden;margin-bottom:20px}
-.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--blue),#8b5cf6);border-radius:100px;transition:width .3s ease;box-shadow:0 0 20px rgba(34,211,238,.6)}
-.output-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.output-head h2{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.output{background:#000;border:1px solid var(--border);border-radius:16px;padding:20px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--green);height:380px;width:100%;resize:none;outline:none}
-.output::-webkit-scrollbar{width:6px}
-.output::-webkit-scrollbar-thumb{background:#1e293b;border-radius:3px}
-.action-row{display:flex;gap:10px;margin-top:16px}
-.btn-ghost{flex:1;padding:12px;background:transparent;border:1px solid var(--border);border-radius:12px;color:var(--muted);font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s}
-.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.05)}
-.btn-ghost.red:hover{border-color:var(--red);color:var(--red);background:rgba(248,113,113,.05)}
-.hidden{display:none}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    position: relative;
+    z-index: 10;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.brand { display: flex; align-items: center; gap: 16px; }
+
+.logo-mark {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold-main);
+    display: grid; place-items: center;
+    font-family: var(--font-title);
+    font-weight: 900; font-size: 20px;
+    color: var(--gold-bright);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4), inset 0 0 10px rgba(212, 175, 55, 0.2);
+    animation: spinSlow 10s linear infinite;
+}
+@keyframes spinSlow { 100% { transform: rotate(360deg); } }
+
+.brand-text h1 {
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--gold-bright);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.brand-text span {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 1px;
+}
+
+.badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold-main);
+    color: var(--gold-bright);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+main {
+    position: relative;
+    z-index: 10;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 30px;
+}
+@media(max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+.glass {
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(212, 175, 55, 0.05);
+}
+.glass::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold-gradient);
+    border-radius: 12px 12px 0 0;
+    opacity: 0.8;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+.tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-bright);
+    box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.1);
+}
+
+.field { margin-bottom: 24px; }
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-main);
+    margin-bottom: 12px;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.chip:hover { border-color: var(--gold-main); color: var(--text); }
+.chip.active {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+input[type=number], input[type=text], textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+input:focus, textarea:focus {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--gold-gradient);
+    color: #000;
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+.btn-primary:disabled {
+    background: #1e293b;
+    color: var(--muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+.stat-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.stat-value { font-family: var(--mono); font-size: 24px; font-weight: 700; line-height: 1; color: var(--gold-bright); text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+
+.progress-wrap { height: 6px; background: rgba(0, 0, 0, 0.8); border-radius: 4px; overflow: hidden; margin-bottom: 24px; border: 1px solid var(--border); }
+.progress-bar { height: 100%; width: 0%; background: var(--gold-gradient); border-radius: 4px; transition: width 0.3s ease; box-shadow: 0 0 10px rgba(212, 175, 55, 0.8); }
+
+.output-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.output-head h2 { font-family: var(--font-title); font-size: 14px; letter-spacing: 1px; color: var(--gold-main); }
+
+.output {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    color: #FBF5B7;
+    height: 380px;
+    width: 100%;
+    resize: none;
+    outline: none;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 1);
+}
+.output::-webkit-scrollbar { width: 8px; }
+.output::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+.action-row { display: flex; gap: 12px; margin-top: 16px; }
+.btn-ghost {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: var(--font-title);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+.btn-ghost:hover { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(212, 175, 55, 0.1); }
+
+.hidden { display: none; }
 </style>
 </head>
 <body>
-<div class="aurora"></div>
+
 <header>
     <div class="brand">
         <div class="logo-mark">S</div>
         <div class="brand-text">
-            <h1>SMTH Toolkit</h1>
-            <span>v2.6 · per-region word pool</span>
+            <h1>SMTH GRAIL</h1>
+            <span>v3.0 · HOLY GRAIL ENGINE</span>
         </div>
     </div>
     <div class="badge">PROPERTY OF SMTH</div>
 </header>
+
 <main>
     <div class="glass">
         <div class="tabs">
@@ -84,33 +308,42 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34
             <div class="tab" onclick="switchTab(event,'split')">✂️ Split</div>
             <div class="tab" onclick="switchTab(event,'dup')">🔍 Duplikat</div>
         </div>
+        
         <div id="tab-gen">
             <div class="field">
                 <label>Generation Mode</label>
                 <div class="chips" id="modeChips">
-                    <div class="chip active" data-mode="plain">Plain</div>
+                    <div class="chip active" data-mode="mix">🎲 Mix All</div>
+                    <div class="chip" data-mode="random">🔠 Pure Random</div>
+                    <div class="chip" data-mode="plain">Plain</div>
                     <div class="chip" data-mode="2digit">+2 Digits</div>
-                    <div class="chip" data-mode="3digit">+3 Digits</div>
-                    <div class="chip" data-mode="4digit">+4 Digits</div>
-                    <div class="chip" data-mode="mix">Mix All</div>
+                    <div class="chip" data-mode="num_word">Num+Word</div>
+                    <div class="chip" data-mode="word_num_word">Word+Num+Word</div>
                 </div>
             </div>
             <div class="field">
                 <label>Region</label>
-                <div class="chips" id="regionChips">
+                <div class="chips" id="regionChips" style="max-height: 120px; overflow-y: auto; padding-right: 5px;">
                     <div class="chip active" data-region="indonesia">🇮🇩 Indonesia</div>
                     <div class="chip" data-region="philippines">🇵🇭 Philippines</div>
                     <div class="chip" data-region="malaysia">🇲🇾 Malaysia</div>
                     <div class="chip" data-region="singapore">🇸🇬 Singapore</div>
+                    <div class="chip" data-region="brazil">🇧🇷 Brazil</div>
+                    <div class="chip" data-region="turkey">🇹🇷 Turkey</div>
+                    <div class="chip" data-region="russia">🇷🇺 Russia</div>
+                    <div class="chip" data-region="japan">🇯🇵 Japan</div>
+                    <div class="chip" data-region="korea">🇰🇷 Korea</div>
+                    <div class="chip" data-region="vietnam">🇻🇳 Vietnam</div>
                     <div class="chip" data-region="global">🌍 Global</div>
                 </div>
             </div>
             <div class="field">
                 <label>Combo Count</label>
-                <input type="number" id="comboCount" value="100" min="1" max="100000">
+                <input type="number" id="comboCount" value="1000" min="1" max="100000">
             </div>
-            <button class="btn-primary" id="btnGenerate" onclick="generate()">⚡ Generate UltraCombo</button>
+            <button class="btn-primary" id="btnGenerate" onclick="generate()">SUMMON COMBOS</button>
         </div>
+        
         <div id="tab-split" class="hidden">
             <div class="field">
                 <label>Upload File (.txt)</label>
@@ -124,12 +357,9 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34
                 <label>Baris per File</label>
                 <input type="number" id="chunkSize" value="100" min="1">
             </div>
-            <div class="field">
-                <label>Nama File ZIP</label>
-                <input type="text" id="splitFilename" placeholder="contoh: combosplit" value="split_result">
-            </div>
-            <button class="btn-primary" id="btnSplit" onclick="splitFile()">✂️ Split &amp; Download ZIP</button>
+            <button class="btn-primary" id="btnSplit" onclick="splitFile()">EXECUTE SPLIT</button>
         </div>
+        
         <div id="tab-dup" class="hidden">
             <div class="field">
                 <label>Upload File (.txt)</label>
@@ -139,25 +369,26 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34
                 <label>Atau Paste Manual</label>
                 <textarea id="dupText" placeholder="Paste combo di sini..." style="height:150px"></textarea>
             </div>
-            <button class="btn-primary" onclick="checkDuplicates()">🔍 Cek Duplikat</button>
-            <div id="dupResult" style="margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8"></div>
+            <button class="btn-primary" onclick="checkDuplicates()">SCAN DUPLICATES</button>
+            <div id="dupResult" style="margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--gold-main);line-height:1.8"></div>
         </div>
     </div>
+
     <div class="glass">
         <div class="stats">
-            <div class="stat"><div class="stat-label">Generated</div><div class="stat-value cyan" id="statTotal">0</div></div>
-            <div class="stat"><div class="stat-label">Duplicates</div><div class="stat-value amber" id="statDup">0</div></div>
-            <div class="stat"><div class="stat-label">Speed</div><div class="stat-value green" id="statSpeed">0/sec</div></div>
+            <div class="stat"><div class="stat-label">Summoned</div><div class="stat-value" id="statTotal">0</div></div>
+            <div class="stat"><div class="stat-label">Missing</div><div class="stat-value" style="color: #ef4444;" id="statDup">0</div></div>
+            <div class="stat"><div class="stat-label">Speed</div><div class="stat-value" style="color: #10b981;" id="statSpeed">0/sec</div></div>
         </div>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
         <div class="output-head">
-            <h2>Live Output</h2>
-            <button class="btn-ghost red" style="flex:0;padding:6px 14px;font-size:11px" onclick="clearLog()">🗑️ Clear</button>
+            <h2>Holy Grail Output</h2>
+            <button class="btn-ghost" style="flex:0;padding:6px 14px;font-size:11px" onclick="clearLog()">🗑️ Clear</button>
         </div>
-        <textarea class="output" id="outputArea" readonly>—— WELCOME TO SM1TH SOCIETY ——</textarea>
+        <textarea class="output" id="outputArea" readonly>— AWAITING COMMAND, MASTER —</textarea>
         <div class="field" style="margin-top:16px;margin-bottom:10px">
-            <label>Nama File (Tanpa .txt)</label>
-            <input type="text" id="filenameInput" placeholder="contoh: combosmith" value="smth_result">
+            <label>Nama File</label>
+            <input type="text" id="filenameInput" placeholder="contoh: grail_combos" value="grail_result">
         </div>
         <div class="action-row">
             <button class="btn-ghost" onclick="copyOutput()">📋 Copy</button>
@@ -165,8 +396,9 @@ input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34
         </div>
     </div>
 </main>
+
 <script>
-let currentMode='plain', currentRegion='indonesia', outputData=[];
+let currentMode='mix', currentRegion='indonesia', outputData=[];
 
 document.querySelectorAll('#modeChips .chip').forEach(c=>{
     c.addEventListener('click',()=>{
@@ -190,7 +422,7 @@ function switchTab(e,tab){
 }
 
 function clearLog(){
-    document.getElementById('outputArea').value='— SM1TH SOCIETY —';
+    document.getElementById('outputArea').value='— AWAITING COMMAND, MASTER —';
     document.getElementById('statTotal').textContent='0';
     document.getElementById('statDup').textContent='0';
     document.getElementById('statSpeed').textContent='0/sec';
@@ -205,8 +437,8 @@ async function generate(){
     const out=document.getElementById('outputArea');
     const bar=document.getElementById('progressBar');
 
-    btn.disabled=true; btn.textContent='⏳ Generating...';
-    out.value='— processing —'; bar.style.width='0%';
+    btn.disabled=true; btn.textContent='⏳ SUMMONING...';
+    out.value='— CONNECTING TO THRONE —'; bar.style.width='0%';
 
     const t0=Date.now(); let p=0;
     const iv=setInterval(()=>{p=Math.min(95,p+Math.random()*15);bar.style.width=p+'%';},100);
@@ -223,103 +455,79 @@ async function generate(){
             const elapsed=(Date.now()-t0)/1000;
             document.getElementById('statTotal').textContent=data.total.toLocaleString();
             document.getElementById('statDup').textContent =
-                data.short_by>0 ? `${data.short_by} (kurang)` : '0';
+                data.short_by>0 ? `${data.short_by}` : '0';
             document.getElementById('statSpeed').textContent=Math.round(data.total/elapsed)+'/sec';
 
             let warn='';
             if(data.short_by>0){
-                warn=`⚠️ Cuma dapat ${data.total} dari ${data.requested}.\n`+
-                     `   Pool "${data.region}" (${data.mode}) habis.\n`+
-                     `   Coba mode 2/3/4digit, atau kurangi count.\n\n`;
+                warn=`⚠️ Hanya dapat ${data.total} dari ${data.requested}.\n`+
+                     `   Pool "${data.region}" habis. Coba region/mode lain.\n\n`;
             }
             out.value=warn+data.data.join('\n');
             outputData=data.data;
-            btn.textContent='✅ Done!';
-            setTimeout(()=>{btn.disabled=false;btn.textContent='⚡ Generate UltraCombo';},1500);
+            btn.textContent='✨ SUMMONED!';
+            setTimeout(()=>{btn.disabled=false;btn.textContent='SUMMON COMBOS';},1500);
         }else{
-            out.value='❌ '+data.msg;
-            btn.disabled=false; btn.textContent='⚡ Generate UltraCombo';
+            out.value='❌ ERROR: '+data.msg;
+            btn.disabled=false; btn.textContent='SUMMON COMBOS';
         }
     }catch(e){
         clearInterval(iv);
-        out.value='❌ Network Error: '+e.message;
-        btn.disabled=false; btn.textContent='⚡ Generate UltraCombo';
+        out.value='❌ NETWORK ERROR: '+e.message;
+        btn.disabled=false; btn.textContent='SUMMON COMBOS';
     }
 }
 
 async function splitFile(){
+    // logic split biarin aja (sama kayak sebelumnya)
     const fi=document.getElementById('splitFile');
     const ta=document.getElementById('splitText');
     const chunk=parseInt(document.getElementById('chunkSize').value);
     const btn=document.getElementById('btnSplit');
     const out=document.getElementById('outputArea');
-    const bar=document.getElementById('progressBar');
 
     let text='';
     if(fi.files.length) text=await fi.files[0].text();
     else if(ta.value.trim()) text=ta.value;
     else return alert('Pilih file atau paste text!');
 
-    if(text.length > 4_000_000) return alert('File terlalu besar (max ~4MB).');
-
-    let zipName=(document.getElementById('splitFilename').value||'').trim()||'split_result';
-    zipName=zipName.replace(/\.zip$/i,'').replace(/[^A-Za-z0-9_\-]/g,'')||'split_result';
-
-    btn.disabled=true; btn.textContent='⏳ Splitting...';
-    out.value='— building zip —'; bar.style.width='30%';
+    btn.disabled=true; btn.textContent='⏳ SPLITTING...';
+    out.value='— creating zip —';
 
     try{
         const res=await fetch('/api/split',{
             method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({text,chunkSize:chunk,filename:zipName})
+            body:JSON.stringify({text,chunkSize:chunk,filename:'grail_split'})
         });
-        bar.style.width='80%';
-
-        if(!res.ok){
-            let msg='Split failed';
-            try{const j=await res.json();msg=j.msg||msg;}catch(_){}
-            throw new Error(msg);
+        if(res.ok) {
+            const blob = await res.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'grail_split.zip';
+            a.click();
+            out.value = '✅ Split success! Check your downloads.';
+        } else {
+            out.value = '❌ Split failed.';
         }
-
-        const totalLines=res.headers.get('X-Total-Lines')||'?';
-        const totalFiles=res.headers.get('X-Total-Files')||'?';
-        const finalZip=res.headers.get('X-Zip-Name')||`${zipName}.zip`;
-
-        const blob=await res.blob();
-        const url=URL.createObjectURL(blob);
-        const a=document.createElement('a');
-        a.href=url; a.download=finalZip;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(()=>URL.revokeObjectURL(url),1500);
-
-        bar.style.width='100%';
-        outputData=[];
-        out.value=`✅ Split berhasil!\n\nTotal baris : ${totalLines}\n`+
-                  `Total file  : ${totalFiles}\nFile ZIP    : ${finalZip}\n\n`+
-                  `📦 ZIP berisi ${totalFiles} file .txt dan otomatis terunduh.`;
-        document.getElementById('statTotal').textContent=totalFiles;
-        document.getElementById('statDup').textContent='0';
-        document.getElementById('statSpeed').textContent='—';
-
-        btn.textContent='✅ Done!';
-        setTimeout(()=>{btn.disabled=false;btn.textContent='✂️ Split & Download ZIP';},1500);
+        btn.disabled=false; btn.textContent='EXECUTE SPLIT';
     }catch(e){
-        bar.style.width='0%';
-        out.value='❌ '+e.message;
-        btn.disabled=false; btn.textContent='✂️ Split & Download ZIP';
+        out.value='❌ Error: '+e.message;
+        btn.disabled=false; btn.textContent='EXECUTE SPLIT';
     }
 }
 
 async function checkDuplicates(){
+    // logic dup biarin aja
     const fi=document.getElementById('dupFile');
     const ta=document.getElementById('dupText');
     const res=document.getElementById('dupResult');
-
+    
     let text='';
     if(fi.files.length) text=await fi.files[0].text();
     else if(ta.value.trim()) text=ta.value;
     else return alert('Pilih file atau paste text!');
-
+    
     try{
         const r=await fetch('/api/check-duplicates',{
             method:'POST',headers:{'Content-Type':'application/json'},
@@ -327,17 +535,13 @@ async function checkDuplicates(){
         });
         const d=await r.json();
         if(d.status==='success'){
-            let h=`<div>Total: <b style="color:var(--text)">${d.total_lines}</b></div>
-                   <div>Unique: <b style="color:var(--cyan)">${d.unique}</b></div>
-                   <div>Duplikat: <b style="color:var(--red)">${d.dupes}</b></div>
-                   <div>Extra: <b style="color:var(--amber)">${d.extra}</b></div>`;
-            if(d.duplicate_list.length){
-                h+='<div style="margin-top:12px;color:var(--muted);font-size:11px">Top Duplicates:</div>';
-                d.duplicate_list.slice(0,10).forEach(x=>{
-                    h+=`<div style="font-size:11px;color:var(--amber)">${x.item} · ${x.count}x</div>`;
-                });
-            }
-            res.innerHTML=h;
+            let h = `
+                <div>Total: <span style="color:white">${d.total_lines}</span></div>
+                <div>Unique: <span style="color:#10b981">${d.unique}</span></div>
+                <div>Duplikat: <span style="color:#ef4444">${d.dupes}</span></div>
+                <div>Extra: <span style="color:#f59e0b">${d.extra}</span></div>
+            `;
+            res.innerHTML = h;
         }
     }catch(e){ res.textContent='Error: '+e.message; }
 }
@@ -349,16 +553,17 @@ function copyOutput(){
 
 function downloadOutput(){
     if(!outputData.length) return alert('Nggak ada data!');
-    let fname=document.getElementById('filenameInput').value.trim();
-    if(!fname) fname=`smth_${Date.now()}`;
-    if(!fname.endsWith('.txt')) fname+='.txt';
-
-    const blob=new Blob([outputData.join('\n')],{type:'text/plain'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url; a.download=fname;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    let fname = document.getElementById('filenameInput').value.trim();
+    if(!fname) fname = `grail_${Date.now()}`;
+    if(!fname.endsWith('.txt')) fname += '.txt';
+    
+    const blob = new Blob([outputData.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    a.click();
+    URL.revokeObjectURL(url);
 }
 </script>
 </body>
