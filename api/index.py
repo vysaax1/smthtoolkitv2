@@ -103,7 +103,7 @@ def generate():
 
         while len(generated) < count and attempts < max_attempts:
             attempts += 1
-            base = random.choice(pool_words).lower() # Force lowercase
+            base = random.choice(pool_words).capitalize() # Force lowercase
             
             # LOGIKA VARIASI MODE
             if mode == "plain":
@@ -117,7 +117,7 @@ def generate():
             elif mode == "random":
                 # Full acak string a-z0-9
                 length = random.randint(6, 12)
-                u = ''.join(random.choices(string.ascii_lowercase + string.digits, k=length))
+                u = random.choice(string.ascii_uppercase) + ''.join(random.choices(string.ascii_lowercase + string.digits, k=length-1))
             elif mode == "num_word":
                 u = f"{random.randint(1, 999)}{base}"
             elif mode == "word_num_word":
@@ -136,7 +136,7 @@ def generate():
                 u = base
 
             # VALIDASI AKHIR: hanya a-z dan 0-9, min 6 max 20
-            u = re.sub(r'[^a-z0-9]', '', u)
+            u = re.sub(r'[^a-zA-Z0-9]', '', u)
             
             if len(u) < 6:
                 u += ''.join(random.choices(string.ascii_lowercase + string.digits, k=6 - len(u)))
