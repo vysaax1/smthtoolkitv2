@@ -10,7 +10,7 @@ from flask import Flask, request, jsonify, send_from_directory, send_file
 app = Flask(__name__, static_folder='../public', static_url_path='')
 
 VERSION = "3.0.0"
-MAX_COUNT = 100000
+MAX_COUNT = 300000
 
 WATERMARK = (
     "========================================\n"
